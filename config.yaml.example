@@ -1,0 +1,72 @@
+# QlikSense License Cleaner Configuration Example
+# Copy this file to config.yaml and fill in your values
+
+qliksense:
+  # QlikSense server URL (e.g. https://qlikserver.company.com)
+  server_url: "https://your-qlik-server.com"
+  
+  # QRS API port (default: 4242, try 443 if 4242 fails)
+  qrs_port: 4242
+  
+  # Certificates for authentication
+  certificates:
+    client_cert: "certificates/client.pem"
+    client_key: "certificates/client_key.pem"
+    ca_cert: "certificates/root.pem"
+  
+  # User for X-Qlik-User header (required for QRS API)
+  user: "DOMAIN\\your_username"
+  
+  # Disable SSL verification for testing (use with caution)
+  verify_ssl: false
+  
+  # Alternative: username and domain for Windows authentication
+  # auth:
+  #   user: "DOMAIN\\username"
+  #   password: "password"
+
+# License cleanup settings
+license_cleanup:
+  # Days of inactivity before deallocation
+  inactive_days: 30
+  
+  # License types to clean (analyzer, professional)
+  license_types:
+    - "analyzer"
+  
+  # Users/groups to exclude from cleanup
+  excluded_users:
+    - "admin"
+    - "service_account"
+  
+  excluded_domains:
+    - "SYSTEM"
+  
+  # Dry-run mode (true = simulation only, false = execute)
+  dry_run: true
+
+# Logging settings
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR)
+  level: "INFO"
+  
+  # Log file path
+  file: "logs/qlik_license_cleaner.log"
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log rotation
+  max_file_size: "10MB"
+  backup_count: 5
+
+# Execution settings
+execution:
+  # HTTP request timeout (seconds)
+  http_timeout: 30
+  
+  # Delay between requests (seconds)
+  request_delay: 1
+  
+  # Maximum retries on error
+  max_retries: 3
